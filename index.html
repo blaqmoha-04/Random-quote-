@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BM.dev Studio — Quote Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Fraunces:ital,wght@0,600;0,700;1,600&family=Cormorant+Garamond:ital,wght@0,500;1,600&family=DM+Serif+Text:ital@0;1&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topHeader">
+  <div class="logo"><span class="bm">BM</span><span class="dot">.</span><span class="dev">dev</span><span class="studio"> Studio</span></div>
+  <nav class="desktopNav" id="desktopNav">
+    <a data-action="home">Home</a>
+    <a data-action="favorites">Favorites <span class="count" id="favCountDesktop">0</span></a>
+    <a data-action="history">History <span class="count" id="histCountDesktop">0</span></a>
+    <a data-action="about">About</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="navDrawer" id="navDrawer">
+  <div class="drawerTop"><button class="drawerClose" id="drawerClose">✕</button></div>
+  <ul>
+    <li data-action="home">Home</li>
+    <li data-action="favorites">Favorites <span class="count" id="favCount">0</span></li>
+    <li data-action="history">History <span class="count" id="histCount">0</span></li>
+    <li data-action="about">About</li>
+  </ul>
+</nav>
+
+<div class="app" id="home">
+
+  <div class="sidebarTop">
+  <div class="subControls">
+    <select class="mood" id="moodSelect">
+      <option value="">Mood</option>
+      <option value="happy">😊 Happy</option>
+      <option value="sad">😔 Sad</option>
+      <option value="motivated">💪 Motivated</option>
+      <option value="romantic">❤️ Romantic</option>
+      <option value="tired">😴 Tired</option>
+    </select>
+    <div class="themeToggle" id="themeToggle" title="Toggle theme"></div>
+  </div>
+
+  <div class="searchRow">
+    <input type="text" id="searchInput" placeholder="Search by author or keyword">
+    <div class="searchResults" id="searchResults"></div>
+  </div>
+
+  <div class="autoRow">
+    <div class="switch" id="autoSwitch"></div>
+    <span>Auto-cycle every</span>
+    <input type="number" id="autoInterval" value="8" min="3" max="60">
+    <span>seconds</span>
+  </div>
+  </div>
+
+  <div class="stage">
+    <div class="card" id="card">
+      <div class="watermark" id="watermark">”</div>
+      <p class="quoteText" id="quoteText"></p>
+      <p class="quoteAuthor" id="quoteAuthor"></p>
+      <div class="cardFooter">
+        <button class="reactBtn" id="likeBtn">👍 <span id="likeCount">0</span></button>
+        <button class="reactBtn" id="dislikeBtn">👎 <span id="dislikeCount">0</span></button>
+        <button class="favBtn" id="favBtn">♡</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="primary" id="newQuoteBtn">New quote</button>
+    <button id="copyBtn">Copy</button>
+    <button id="shareBtn">Share</button>
+    <button id="downloadBtn">⬇ Save image</button>
+  </div>
+
+  <div class="utilRow">
+    <button id="openAdd">Add a quote</button>
+  </div>
+
+  <div class="qod">
+    <div>
+      <span class="eyebrow">Quote of the day</span>
+      <span id="qodPreview">Loading...</span>
+    </div>
+    <button id="showQod">View</button>
+  </div>
+
+</div>
+
+<footer class="siteFooter">
+  <div class="footerSocial">
+    <a href="https://x.com/tijanimoh_sdik4" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/tijanimohammedsadik_kokowuraba?igsh=MTNwbzNxaHRxbGFhNg==" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/tijani-mohammed-sadik-7633983b9?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.114 20.452H3.558V9h3.556v11.452z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61581865631331" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M22 12.061C22 6.505 17.523 2 12 2S2 6.505 2 12.061c0 5.022 3.657 9.184 8.438 9.939v-7.03H7.898v-2.909h2.54V9.845c0-2.522 1.492-3.915 3.777-3.915 1.094 0 2.238.196 2.238.196v2.475h-1.26c-1.243 0-1.63.775-1.63 1.57v1.89h2.773l-.443 2.909h-2.33V22c4.78-.755 8.437-4.917 8.437-9.939z"/></svg>
+    </a>
+    <a href="https://wa.me/233244726234" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2.003c-5.523 0-10 4.477-10 10 0 1.76.46 3.483 1.334 5.003L2 22l5.132-1.317a9.965 9.965 0 0 0 4.868 1.317h.001c5.522 0 9.999-4.477 9.999-10s-4.477-9.997-9.999-9.997zm.001 18.267h-.001a8.244 8.244 0 0 1-4.2-1.15l-.3-.179-3.048.782.813-2.97-.196-.305a8.243 8.243 0 0 1-1.262-4.406c0-4.556 3.71-8.266 8.266-8.266 2.208 0 4.283.86 5.844 2.422a8.207 8.207 0 0 1 2.42 5.845c0 4.556-3.71 8.227-8.266 8.227z"/></svg>
+    </a>
+  </div>
+  <p>Copyright © 2026 BlaqMoha. All Rights Reserved</p>
+</footer>
+
+<div class="overlay" id="favOverlay">
+  <div class="drawer2">
+    <div class="drawerHead"><h2>Favorites</h2><button data-close="favOverlay">✕</button></div>
+    <div id="favList"></div>
+  </div>
+</div>
+
+<div class="overlay" id="historyOverlay">
+  <div class="drawer2">
+    <div class="drawerHead"><h2>History</h2><button data-close="historyOverlay">✕</button></div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<div class="overlay" id="addOverlay">
+  <div class="drawer2">
+    <div class="drawerHead"><h2>Add a quote</h2><button data-close="addOverlay">✕</button></div>
+    <div class="formField"><label>Quote</label><textarea id="addText" placeholder="Type the quote"></textarea></div>
+    <div class="formField"><label>Author</label><input type="text" id="addAuthor" placeholder="Who said it"></div>
+    <div class="formField"><label>Category</label><select id="addCategory"></select></div>
+    <button class="formSubmit" id="addSubmit">Save quote</button>
+  </div>
+</div>
+
+<div class="overlay" id="aboutOverlay">
+  <div class="drawer2">
+    <div class="drawerHead"><h2>About</h2><button data-close="aboutOverlay">✕</button></div>
+    <p class="aboutText"><strong>BM.dev Studio Quotes</strong> pulls together lines on motivation, love, life, success, friendship, humor, wisdom, code, school and African proverbs. Pick a mood, save the ones that stick, and add your own when you find one worth keeping.</p>
+    <div class="socialRow">
+        <p class="connect-btn">Connect with Us On</p>
+      <a href="https://x.com/tijanimoh_sdik4" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/tijanimohammedsadik_kokowuraba?igsh=MTNwbzNxaHRxbGFhNg==" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/tijani-mohammed-sadik-7633983b9?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.114 20.452H3.558V9h3.556v11.452z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61581865631331" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M22 12.061C22 6.505 17.523 2 12 2S2 6.505 2 12.061c0 5.022 3.657 9.184 8.438 9.939v-7.03H7.898v-2.909h2.54V9.845c0-2.522 1.492-3.915 3.777-3.915 1.094 0 2.238.196 2.238.196v2.475h-1.26c-1.243 0-1.63.775-1.63 1.57v1.89h2.773l-.443 2.909h-2.33V22c4.78-.755 8.437-4.917 8.437-9.939z"/></svg>
+      </a>
+      <a href="https://wa.me/233244726234" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2.003c-5.523 0-10 4.477-10 10 0 1.76.46 3.483 1.334 5.003L2 22l5.132-1.317a9.965 9.965 0 0 0 4.868 1.317h.001c5.522 0 9.999-4.477 9.999-10s-4.477-9.997-9.999-9.997zm.001 18.267h-.001a8.244 8.244 0 0 1-4.2-1.15l-.3-.179-3.048.782.813-2.97-.196-.305a8.243 8.243 0 0 1-1.262-4.406c0-4.556 3.71-8.266 8.266-8.266 2.208 0 4.283.86 5.844 2.422a8.207 8.207 0 0 1 2.42 5.845c0 4.556-3.71 8.227-8.266 8.227z"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<canvas id="downloadCanvas" width="1080" height="1080" style="display:none;"></canvas>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
